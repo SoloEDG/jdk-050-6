@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Atom, CircleDot, PanelLeft } from 'lucide-react';
+import { Atom, CircleDot, PanelLeft, ScanLine, FlaskConical } from 'lucide-react';
 import type { Experiment, Mark, Trial } from '../shared/types';
 import { DURATION } from '../shared/geometry';
 import { experimentKey } from '../shared/configKey';
@@ -8,12 +8,21 @@ import { FieldPanel, initialField, simulate } from '../features/field';
 import { Chamber, DetectorPanel, initialDetector, observe, visibleHits } from '../features/imaging';
 import { EventsPanel, filterEvents, initialFilter, nearestEvent, reconstruct } from '../features/events';
 import { importTrial, makeTrial, RecordsPanel, readTrials, writeTrials } from '../features/records';
+import { CalibrationView } from '../features/calibration/ui';
 import { useClock } from './useClock';
 import { Transport } from './Transport';
 
 const initial: Experiment = { source: initialSource, field: initialField, detector: initialDetector };
 
 export function App() {
+  const [view, setViewState] = useState<'lab' | 'calibration'>(() =>
+    typeof window !== 'undefined' && window.location.hash.includes('calibration') ? 'calibration' : 'lab');
+  function setView(next: 'lab' | 'calibration') {
+    setViewState(next);
+    if (typeof window !== 'undefined') {
+      window.history.replaceState(null, '', next === 'calibration' ? '#calibration' : window.location.pathname);
+    }
+  }
   const [experiment, setExperiment] = useState(initial);
   const [filter, setFilter] = useState(initialFilter);
   const [selected, setSelected] = useState('');
@@ -64,8 +73,13 @@ export function App() {
   return <main className="lab">
     <header className="topbar">
       <div className="brand"><div className="brand-icon"><Atom size={25}/></div><div><span className="edition mono">CLOUD CHAMBER / 020</span><h1>云室粒子轨迹实验台</h1></div></div>
-      <div className="stage-state mono"><CircleDot size={12}/> {clock.running ? '采集中' : '已暂停'}</div>
+      <div className="view-switch" role="tablist" aria-label="工作台视图">
+        <button type="button" role="tab" aria-selected={view === 'lab'} aria-pressed={view === 'lab'} onClick={() => setView('lab')}><FlaskConical size={14}/><span>轨迹实验台</span></button>
+        <button type="button" role="tab" aria-selected={view === 'calibration'} aria-pressed={view === 'calibration'} onClick={() => setView('calibration')}><ScanLine size={14}/><span>行扫描时钟标定</span></button>
+      </div>
+      <div className="stage-state mono"><CircleDot size={12}/> {view === 'calibration' ? '标定模式' : clock.running ? '采集中' : '已暂停'}</div>
     </header>
+    {view === 'calibration' ? <CalibrationView/> : <>
     <div className="workbench">
       <aside className="controls" aria-label="实验设置">
         <div className="column-heading"><PanelLeft size={14}/> 实验设置</div>
@@ -84,6 +98,7 @@ export function App() {
           read={file => { void importTrial(file).then(trial => updateLibrary(trial, '记录已导入')).catch(error => setLibrary(current => ({ ...current, message: error.message }))); }}/>
       </aside>
     </div>
-    <footer className="footer mono"><span>JDK-020 / 合成二维观测</span><span>磁感应强度 T · 长度 mm · 时间 s</span></footer>
+    </>}
+    <footer className="footer mono"><span>JDK-020 / 合成二维观测 · 行扫描时钟标定</span><span>磁感应强度 T · 长度 mm · 时间 s</span></footer>
   </main>;
 }

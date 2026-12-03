@@ -1,0 +1,154 @@
+/* 行扫描时钟标定工作区 */
+.calib-view { padding: 2px 0 46px; }
+.calib-page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 2px 0 16px; }
+.calib-page-head h2 { font-size: 21px; font-weight: 700; display: flex; align-items: center; gap: 9px; color: var(--ink); }
+.calib-page-head p { font-size: 12px; color: var(--soft); margin-top: 5px; max-width: 760px; line-height: 1.6; }
+.calib-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+.calib-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; font-size: 12px; border-radius: 5px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+.calib-btn:hover { background: #e2ede6; border-color: #95b0a1; }
+.calib-btn.primary { background: #2c614d; border-color: #2c614d; color: #fff; }
+.calib-btn.primary:hover { background: #3b725d; }
+.calib-btn.ghost { background: transparent; }
+.calib-btn:disabled { opacity: .45; cursor: default; }
+
+.calib-grid { display: grid; grid-template-columns: 302px minmax(0, 1fr) 356px; gap: 14px; align-items: start; }
+.calib-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.calib-card { background: var(--paper); border: 1px solid var(--line); border-radius: 7px; min-width: 0; }
+.calib-card > header { display: flex; align-items: center; gap: 7px; padding: 10px 13px; background: #e7eee8; border-bottom: 1px solid var(--line); border-radius: 7px 7px 0 0; font-size: 12.5px; font-weight: 700; color: #2c4a3e; }
+.calib-card > header svg { color: #426f5a; flex-shrink: 0; }
+.calib-card > header .spacer { margin-left: auto; }
+.calib-body { padding: 12px 13px; }
+.calib-body.compact { padding: 10px 12px; }
+.calib-muted { color: var(--soft); font-size: 11px; line-height: 1.55; }
+.calib-mono { font-family: "IBM Plex Mono", monospace; }
+.calib-status { font-size: 11px; color: #356650; background: #e5efe7; border: 1px solid #c6dccd; border-radius: 4px; padding: 6px 8px; margin-top: 9px; line-height: 1.5; min-height: 18px; }
+.calib-status.error { color: #8c2f23; background: #f7e7e3; border-color: #e3bcb2; }
+
+.calib-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 11px; margin-bottom: 10px; }
+.calib-meta-grid div { background: #f2f6f1; border: 1px solid #e2eae4; border-radius: 4px; padding: 5px 7px; min-width: 0; }
+.calib-meta-grid b { display: block; font-size: 10px; color: var(--soft); font-weight: 500; }
+.calib-meta-grid span { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: #254c3c; overflow-wrap: anywhere; }
+
+.calib-group-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; max-height: 330px; overflow: auto; }
+.calib-group { border: 1px solid var(--line); border-radius: 5px; padding: 7px 8px; background: #fcfdfb; }
+.calib-group.is-holdout { border-color: #e0b4a8; background: #fdf6f3; }
+.calib-group.is-check { border-color: #d9c8e6; background: #faf6fd; }
+.calib-group-head { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.calib-group-head .gid { font-family: "IBM Plex Mono", monospace; font-weight: 600; color: #254c3c; }
+.calib-group-head .gtitle { color: var(--soft); font-size: 10.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.calib-role-controls { margin-left: auto; display: flex; gap: 4px; align-items: center; flex-shrink: 0; }
+.calib-role-controls label { display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; color: var(--soft); cursor: pointer; padding: 2px 5px; border-radius: 4px; border: 1px solid transparent; }
+.calib-role-controls label:hover { background: #e9f1eb; }
+.calib-role-controls input { accent-color: var(--accent); width: 12px; height: 12px; margin: 0; }
+.calib-badge { font-size: 9.5px; padding: 1px 5px; border-radius: 3px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
+.calib-badge.fit { background: #e3edf6; color: #2f6f9f; }
+.calib-badge.holdout { background: #f7e2dc; color: #b0402f; }
+.calib-badge.check { background: #ece2f5; color: #7d4aa8; }
+.calib-badge.good { background: #dff0e7; color: #1f7a5c; }
+.calib-badge.warn { background: #f6e8cf; color: #9a6a1d; }
+.calib-badge.bad { background: #f7e2dc; color: #b0402f; }
+.calib-group-meta { font-size: 10px; color: var(--soft); margin-top: 4px; line-height: 1.5; font-family: "IBM Plex Mono", monospace; overflow-wrap: anywhere; }
+
+.calib-record-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 220px; overflow: auto; }
+.calib-record-entry { display: flex; align-items: center; gap: 4px; border-top: 1px solid var(--line); padding: 5px 0; }
+.calib-record-open { flex: 1; min-width: 0; display: flex; gap: 7px; align-items: center; text-align: left; background: transparent; border-color: transparent; padding: 3px 4px; }
+.calib-record-open span { min-width: 0; font-size: 11.5px; }
+.calib-record-open small { display: block; color: var(--soft); font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.calib-save-form { display: flex; gap: 5px; margin-bottom: 9px; }
+.calib-save-form input { flex: 1; font-size: 11.5px; padding: 5px 7px; }
+
+/* 候选刻度 */
+.calib-param-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 11px; }
+.calib-param { background: linear-gradient(180deg, #f4f9f5, #eaf2ec); border: 1px solid #cfded4; border-radius: 6px; padding: 7px 9px; }
+.calib-param b { display: block; font-size: 10px; color: var(--soft); font-weight: 500; }
+.calib-param span { font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 600; color: #1f5240; }
+.calib-candidate { border: 1px solid var(--line); border-radius: 6px; padding: 8px 9px; margin-bottom: 7px; cursor: pointer; background: #fcfdfb; transition: border-color .12s, background .12s; }
+.calib-candidate:hover { border-color: #95b0a1; }
+.calib-candidate[aria-pressed=true] { border-color: #2c614d; box-shadow: 0 0 0 1px #2c614d inset; background: #f2f8f4; }
+.calib-candidate-head { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; }
+.calib-candidate-head input { accent-color: var(--accent); }
+.calib-candidate .cand-stats { display: flex; flex-wrap: wrap; gap: 3px 10px; margin-top: 5px; font-size: 10.5px; color: var(--soft); font-family: "IBM Plex Mono", monospace; }
+.calib-candidate .cand-notes { margin: 5px 0 0; padding-left: 15px; color: var(--soft); font-size: 10.5px; line-height: 1.5; }
+.calib-candidate .cand-notes li { margin-bottom: 1px; }
+.calib-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+
+/* 时序图 */
+.calib-diagram-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; margin-bottom: 8px; font-size: 11px; color: var(--soft); }
+.calib-diagram-controls select { font-size: 11px; padding: 3px 5px; max-width: 190px; }
+.calib-diagram-controls input[type=range] { width: 110px; accent-color: var(--accent); }
+.calib-svg-wrap { width: 100%; overflow-x: auto; }
+.calib-svg { width: 100%; height: auto; display: block; min-width: 560px; }
+.calib-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 10.5px; color: var(--soft); margin: 4px 0 2px; }
+.calib-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.calib-legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.calib-divergence-text { font-size: 11px; line-height: 1.6; color: #7a3327; background: #fbf0ec; border: 1px solid #ecd2ca; border-radius: 5px; padding: 7px 9px; margin-top: 8px; }
+.calib-divergence-text.ok { color: #2c5e49; background: #eaf4ee; border-color: #c9dfd2; }
+.calib-range-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.calib-chip { font-family: "IBM Plex Mono", monospace; font-size: 10px; background: #f3e0db; color: #9c3a2b; border: 1px solid #e3c0b6; border-radius: 3px; padding: 1px 6px; }
+
+/* 回放 */
+.calib-replay-layout { display: grid; grid-template-columns: 230px minmax(0,1fr); gap: 12px; align-items: stretch; }
+.calib-camera-strip { background: #0c1d17; border-radius: 6px; padding: 6px; display: flex; justify-content: center; }
+.calib-replay-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.calib-replay-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.calib-replay-controls .calib-btn { padding: 5px 9px; font-size: 11.5px; }
+.calib-readout { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: #254c3c; background: #f2f6f1; border: 1px solid #e2eae4; border-radius: 4px; padding: 5px 8px; line-height: 1.6; }
+.calib-replay-slider { width: 100%; accent-color: var(--accent); }
+
+/* 验证表 */
+.calib-table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+.calib-table th { text-align: left; color: var(--soft); font-weight: 600; padding: 4px 5px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.calib-table td { padding: 4px 5px; border-bottom: 1px solid #edf1ee; font-family: "IBM Plex Mono", monospace; color: #2c4a3e; white-space: nowrap; }
+.calib-table tr.winner td { background: #e9f4ee; }
+.calib-table-wrap { overflow-x: auto; }
+.calib-subhead { font-size: 11.5px; font-weight: 700; color: #2c4a3e; margin: 11px 0 6px; display: flex; align-items: center; gap: 6px; }
+.calib-subhead:first-child { margin-top: 0; }
+.calib-error-good { color: #1f7a5c; font-weight: 600; }
+.calib-error-bad { color: #b0402f; font-weight: 600; }
+
+/* 轨迹对比 */
+.calib-track-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+.calib-stat { background: #f2f6f1; border: 1px solid #e2eae4; border-radius: 5px; padding: 6px 8px; min-width: 0; }
+.calib-stat b { display: block; font-size: 9.5px; color: var(--soft); font-weight: 500; }
+.calib-stat span { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 600; color: #1f5240; }
+.calib-track-plots { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.calib-track-plot-card { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; }
+.calib-track-plot-card .plot-title { font-size: 10.5px; font-weight: 700; padding: 5px 8px; background: #f2f6f1; color: #2c4a3e; display: flex; justify-content: space-between; gap: 6px; }
+.calib-track-plot-card svg { display: block; width: 100%; height: auto; }
+.calib-track-chart { margin-top: 9px; border: 1px solid var(--line); border-radius: 6px; background: #fff; padding: 6px 8px 2px; }
+.calib-track-chart .chart-title { font-size: 10.5px; font-weight: 700; color: #2c4a3e; margin-bottom: 2px; }
+
+/* 覆盖区间 */
+.calib-coverage-list { list-style: none; margin: 8px 0 0; padding: 0; max-height: 240px; overflow: auto; display: flex; flex-direction: column; gap: 4px; }
+.calib-coverage-list li { display: flex; gap: 6px; align-items: flex-start; font-size: 10.5px; line-height: 1.5; padding: 5px 7px; border-radius: 4px; }
+.calib-coverage-list li.extrapolation { background: #f7e7e3; color: #8c2f23; }
+.calib-coverage-list li.ambiguous { background: #fbf0e3; color: #8a5416; }
+.calib-coverage-list li.gap { background: #f2f6f1; color: var(--soft); }
+.calib-coverage-list svg { flex-shrink: 0; margin-top: 1px; }
+.calib-coverage-counts { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+
+/* 顶栏视图切换 */
+.view-switch { display: flex; border: 1px solid #c0d3c6; border-radius: 6px; overflow: hidden; background: var(--paper); }
+.view-switch button { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 0; padding: 8px 13px; font-size: 12px; background: transparent; color: var(--soft); }
+.view-switch button + button { border-left: 1px solid #c0d3c6; }
+.view-switch button[aria-pressed=true] { background: #2c614d; color: #fff; }
+.view-switch button:disabled { opacity: .5; }
+
+@media (max-width: 1320px) {
+  .calib-grid { grid-template-columns: 276px minmax(0, 1fr) 320px; }
+  .calib-track-stats { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 1120px) {
+  .calib-grid { grid-template-columns: 280px minmax(0, 1fr); }
+  .calib-col-right { grid-column: 1 / -1; }
+  .calib-replay-layout { grid-template-columns: 200px minmax(0,1fr); }
+}
+@media (max-width: 860px) {
+  .calib-grid { grid-template-columns: 1fr; }
+  .calib-col-right { grid-column: auto; }
+  .calib-track-plots { grid-template-columns: 1fr; }
+  .calib-replay-layout { grid-template-columns: 1fr; }
+  .calib-camera-strip { max-width: 260px; margin: 0 auto; width: 100%; }
+  .view-switch button { padding: 7px 9px; font-size: 11px; }
+  .view-switch button span { display: none; }
+}
